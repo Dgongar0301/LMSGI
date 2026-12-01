@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA Police Department</title>
+
+    <style>
+        :root {
+            --bg: #0b1220;
+            --panel: #111827;
+            --panel2: #1f2937;
+            --accent: #2563eb;
+            --accent-soft: #3b82f6;
+            --gold: #facc15;
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --success: #22c55e;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Segoe UI, system-ui;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #0b1220ee;
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 40px;
+            z-index: 1000;
+            border-bottom: 1px solid #ffffff10;
+        }
+
+        nav h1 {
+            color: var(--accent);
+            font-size: 20px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+        }
+
+        nav li {
+            cursor: pointer;
+            color: var(--muted);
+            transition: .3s;
+        }
+
+        nav li.active,
+        nav li:hover {
+            color: var(--accent);
+        }
+
+        /* CONTENIDO */
+        .container {
+            max-width: 1300px;
+            margin: auto;
+            padding: 120px 30px;
+        }
+
+        .section {
+            display: none;
+            animation: fade .4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: var(--accent-soft);
+            border-bottom: 1px solid #ffffff15;
+            padding-bottom: 8px;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        /* TARJETAS */
+        .card {
+            background: var(--panel);
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #ffffff10;
+            transition: .3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #ffffff25;
+        }
+
+        /* EFECTO BRILLO */
+        .card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .06), transparent);
+            transition: .5s;
+        }
+
+        .card:hover::after {
+            left: 100%;
+        }
+
+        .small {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* STATS */
+        .stat {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(145deg, var(--panel), var(--panel2));
+            border-radius: 15px;
+        }
+
+        .stat h3 {
+            font-size: 40px;
+            color: var(--accent);
+        }
+
+        /* RANGOS */
+        .rank {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .rank-badge {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+
+        .rank-academy .rank-badge {
+            background: linear-gradient(145deg, #6b7280, #9ca3af);
+        }
+
+        .rank-officer .rank-badge {
+            background: linear-gradient(145deg, #2563eb, #3b82f6);
+        }
+
+        .rank-command .rank-badge {
+            background: linear-gradient(145deg, #d4af37, #facc15);
+        }
+
+        /* DIVISIONES */
+        .division {
+            background: var(--panel);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .division-header {
+            padding: 18px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .division-header h3 {
+            color: var(--accent);
+        }
+
+        .division-content {
+            max-height: 0;
+            overflow: hidden;
+            background: var(--panel2);
+            transition: max-height .4s ease;
+            padding: 0 18px;
+        }
+
+        .division-content-inner {
+            padding: 18px 0;
+            color: var(--muted);
+        }
+
+        /* FORM */
+        form input,
+        form textarea,
+        form select {
+            width: 100%;
+            margin-bottom: 12px;
+            padding: 10px;
+            background: var(--panel2);
+            border: none;
+            border-radius: 6px;
+            color: white;
+        }
+
+        button {
+            padding: 10px 18px;
+            background: var(--accent);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+        }
+
+        button:hover {
+            background: var(--accent-soft);
+        }
+
+        /* BUSCADOR */
+        .search {
+            margin-bottom: 20px;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 10px;
+            background: var(--panel2);
+            border: none;
+            border-radius: 6px;
+            color: white;
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--panel);
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px #0008;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: .4s;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h1>LAPD</h1>
+        <ul>
+            <li class="active" data-section="inicio">Dashboard</li>
+            <li data-section="rangos">Rangos</li>
+            <li data-section="divisiones">Divisiones</li>
+            <li data-section="postulaciones">Postulaciones</li>
+            <li data-section="normativa">Normativa</li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <!-- DASHBOARD -->
+        <div id="inicio" class="section active">
+            <h2>Estado del Departamento</h2>
+            <div class="grid">
+                <div class="stat">
+                    <h3 data-target="32">0</h3>
+                    <p>Policías Activos</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- RANGOS -->
+        <div id="rangos" class="section">
+            <h2>Escalafón</h2>
+            <div class="grid">
+                <div class="card rank rank-academy">
+                    <div>
+                        <h3>Academia</h3>
+                        <p class="small">Formación inicial</p>
+                    </div>
+                </div>
+                <div class="card rank rank-officer">
+                    <div class="rank-badge">▮</div>
+                    <div>
+                        <h3>Oficial I</h3>
+                        <p class="small">Patrulla básica</p>
+                    </div>
+                </div>
+                <div class="card rank rank-officer">
+                    <div class="rank-badge">▮▮</div>
+                    <div>
+                        <h3>Oficial II</h3>
+                        <p class="small">Operaciones regulares</p>
+                    </div>
+                </div>
+                <div class="card rank rank-officer">
+                    <div class="rank-badge">▮▮▮</div>
+                    <div>
+                        <h3>Oficial III</h3>
+                        <p class="small">Acceso a divisiones</p>
+                    </div>
+                </div>
+                <div class="card rank rank-command">
+                    <div class="rank-badge">▰</div>
+                    <div>
+                        <h3>Sargento</h3>
+                        <p class="small">Supervisión</p>
+                    </div>
+                </div>
+                <div class="card rank rank-command">
+                    <div class="rank-badge">▰▰</div>
+                    <div>
+                        <h3>Sargento II</h3>
+                        <p class="small">Supervisión</p>
+                    </div>
+                </div>
+                <div class="card rank rank-command">
+                    <div class="rank-badge">◆</div>
+                    <div>
+                        <h3>Subinspector</h3>
+                        <p class="small">Dirección táctica</p>
+                    </div>
+                </div>
+                <div class="card rank rank-command">
+                    <div class="rank-badge">◆◆</div>
+                    <div>
+                        <h3>Inspector</h3>
+                        <p class="small">Dirección táctica</p>
+                    </div>
+                </div>
+                <div class="card rank rank-command">
+                    <div class="rank-badge">◆◆◆</div>
+                    <div>
+                        <h3>Capitán</h3>
+                        <p class="small">Control de unidades</p>
+                    </div>
+                </div>
+                <div class="card rank rank-command">
+                    <div class="rank-badge">⬟</div>
+                    <div>
+                        <h3>Subcomisario</h3>
+                        <p class="small">Jefe del departamento</p>
+                    </div>
+                </div>
+                <div class="card rank rank-command">
+                    <div class="rank-badge">⬟⬟</div>
+                    <div>
+                        <h3>Comisario</h3>
+                        <p class="small">Jefe del departamento</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIVISIONES -->
+        <div id="divisiones" class="section">
+            <h2>Divisiones Especializadas</h2>
+            <div class="division">
+                <div class="division-header">
+                    <h3>SWAT</h3><span>+</span>
+                </div>
+                <div class="division-content">
+                    <div class="division-content-inner">
+                        Unidad táctica para operaciones de alto riesgo.<br><br>
+                        <strong>Requisitos:</strong>
+                        <ul>
+                            <li>Rango mínimo: Oficial III</li>
+                            <li>50 horas de servicio</li>
+                            <li>Entrenamiento táctico aprobado</li>
+                            <li>Historial disciplinario limpio</li>
+                            <li>Aprobación de Capitán o superior</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="division">
+                <div class="division-header">
+                    <h3>K9</h3><span>+</span>
+                </div>
+                <div class="division-content">
+                    <div class="division-content-inner">
+                        Unidad de perros policía para rastreo.<br><br>
+                        <strong>Requisitos:</strong>
+                        <ul>
+                            <li>Rango mínimo: Oficial II</li>
+                            <li>30 horas de servicio</li>
+                            <li>Curso K9 aprobado</li>
+                            <li>Capacidad de manejo animal</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="division">
+                <div class="division-header">
+                    <h3>Detectives</h3><span>+</span>
+                </div>
+                <div class="division-content">
+                    <div class="division-content-inner">
+                        Investigación criminal y recopilación de pruebas.<br><br>
+                        <strong>Requisitos:</strong>
+                        <ul>
+                            <li>Rango mínimo: Oficial III</li>
+                            <li>75 horas de servicio</li>
+                            <li>Experiencia investigativa</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="division">
+                <div class="division-header">
+                    <h3>Narcóticos</h3><span>+</span>
+                </div>
+                <div class="division-content">
+                    <div class="division-content-inner">
+                        Investigación y combate del narcotráfico.<br><br>
+                        <strong>Requisitos:</strong>
+                        <ul>
+                            <li>Rango mínimo: Oficial III</li>
+                            <li>50 horas de servicio</li>
+                            <li>Entrenamiento encubierto</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="division">
+                <div class="division-header">
+                    <h3>Tráfico</h3><span>+</span>
+                </div>
+                <div class="division-content">
+                    <div class="division-content-inner">
+                        Control de carreteras y accidentes.<br><br>
+                        <strong>Requisitos:</strong>
+                        <ul>
+                            <li>Rango mínimo: Oficial I</li>
+                            <li>Conocimiento del código vial</li>
+                            <li>Capacidad de control de tráfico</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="division">
+                <div class="division-header">
+                    <h3>Unidad Aérea</h3><span>+</span>
+                </div>
+                <div class="division-content">
+                    <div class="division-content-inner">
+                        Uso de helicópteros policiales y Apoyo en persecuciones.<br><br>
+                        <strong>Requisitos:</strong>
+                        <ul>
+                            <li>Rango mínimo: Subinspector</li>
+                            <li>120 horas de servicio</li>
+                            <li>Historial disciplinario limpio</li>
+                            <li>Aprobación del Comisario</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        <div class="division">
+                <div class="division-header">
+                    <h3>Unidad Marítima</h3><span>+</span>
+                </div>
+                <div class="division-content">
+                    <div class="division-content-inner">
+                        Combatir contrabando marítimo y Patrullar zonas marítimas o ríos.<br><br>
+                        <strong>Requisitos:</strong>
+                        <ul>
+                            <li>Rango mínimo: Subinspector</li>
+                            <li>120 horas de servicio</li>
+                            <li>Historial disciplinario limpio</li>
+                            <li>Aprobación del Comisario</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        <div class="division">
+                <div class="division-header">
+                    <h3>Unidad AntiBandas</h3><span>+</span>
+                </div>
+                <div class="division-content">
+                    <div class="division-content-inner">
+                        Control y seguimiento de pandillas y Recoger información sobre grupos criminales.<br><br>
+                        <strong>Requisitos:</strong>
+                        <ul>
+                            <li>Rango mínimo: Subinspector</li>
+                            <li>120 horas de servicio</li>
+                            <li>Historial disciplinario limpio</li>
+                            <li>Aprobación del Comisario</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        <div class="division">
+                <div class="division-header">
+                    <h3>Instructor</h3><span>+</span>
+                </div>
+                <div class="division-content">
+                    <div class="division-content-inner">
+                        Entrenar nuevos cadetes, Realizar cursos policiales y Evaluar el rendimiento de los agentes.<br><br>
+                        <strong>Requisitos:</strong>
+                        <ul>
+                            <li>Rango mínimo: Subinspector</li>
+                            <li>120 horas de servicio</li>
+                            <li>Historial disciplinario limpio</li>
+                            <li>Aprobación del Comisario</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- POSTULACIONES -->
+        <div id="postulaciones" class="section">
+    <h2>Postulación Academia</h2>
+    <div class="card">
+        <form id="formAcademia">
+
+            <h3>Información IC</h3>
+            <input type="text" placeholder="Nombre IC completo" required>
+            <input type="number" placeholder="Edad IC" required>
+
+            <h3>Información OOC</h3>
+            <input type="number" placeholder="Edad OOC" required>
+            <input type="text" placeholder="Discord (usuario#0000)" required>
+            <input type="text" placeholder="Zona horaria / País">
+            <input type="number" placeholder="Horas disponibles a la semana">
+
+            <h3>Experiencia</h3>
+            <textarea placeholder="Experiencia previa en roles policiales"></textarea>
+            <textarea placeholder="Experiencia en otros servidores"></textarea>
+
+            <h3>Preguntas de Rol</h3>
+            <textarea placeholder="¿Por qué quieres ser policía?"></textarea>
+            <textarea placeholder="¿Qué harías si un compañero rompe las normas?"></textarea>
+            <textarea placeholder="Describe un arresto correcto en rol"></textarea>
+
+            <h3>Conocimientos</h3>
+            <br>
+            <p>¿Conoces el código penal?</p>
+            <select required>
+                <option>No</option>
+                <option>Sí</option>
+            </select>
+
+            <p>¿Conoces las normas del servidor?</p>
+            <select required>
+                <option>No</option>
+                <option>Sí</option>
+            </select>
+
+            <p>¿Tienes micrófono funcional?</p>
+            <select required>
+                <option>No</option>
+                <option>Sí</option>
+            </select>
+
+            <button type="submit">Enviar Postulación</button>
+
+        </form>
+    </div>
+</div>
+
+        <!-- NORMATIVA -->
+        <div id="normativa" class="section">
+            <h2>Normativa</h2>
+            <div class="card small">
+                Art. 1 Uso progresivo de la fuerza<br><br>
+                Art. 2 PIT regulado<br><br>
+                Art. 3 Respeto jerárquico<br><br>
+                Art. 4 Prohibido abuso de autoridad<br><br>
+                Art. 5 Reporte obligatorio de armas
+            </div>
+        </div>
+
+        <footer>
+            © 2026 Los Angeles RP Police Department
+        </footer>
+
+    </div>
+
+    <script>
+        /* NAVEGACIÓN */
+        const navItems = document.querySelectorAll("nav li")
+        const sections = document.querySelectorAll(".section")
+        navItems.forEach(item => {
+            item.onclick = () => {
+                navItems.forEach(i => i.classList.remove("active"))
+                item.classList.add("active")
+                sections.forEach(s => s.classList.remove("active"))
+                document.getElementById(item.dataset.section).classList.add("active")
+            }
+        })
+
+        /* CONTADOR DASHBOARD */
+        document.querySelectorAll(".stat h3").forEach(stat => {
+            let target = parseInt(stat.dataset.target)
+            let count = 0
+            let interval = setInterval(() => {
+                count++
+                stat.textContent = count
+                if (count >= target) clearInterval(interval)
+            }, 40)
+        })
+
+        /* ACORDEÓN DIVISIONES */
+        document.querySelectorAll(".division").forEach(div => {
+            let header = div.querySelector(".division-header")
+            let content = div.querySelector(".division-content")
+            header.onclick = () => {
+                if (content.style.maxHeight) content.style.maxHeight = null
+                else content.style.maxHeight = content.scrollHeight + "px"
+            }
+        })
+
+        /* BUSCADOR AGENTES */
+        document.getElementById("searchAgent").addEventListener("input", function () {
+            let filter = this.value.toLowerCase()
+            document.querySelectorAll("#agentList .card").forEach(card => {
+                let name = card.textContent.toLowerCase()
+                card.style.display = name.includes(filter) ? "block" : "none"
+            })
+        })
+
+        /* TOAST */
+        function toast(text) {
+            let t = document.createElement("div")
+            t.className = "toast"
+            t.textContent = text
+            document.body.appendChild(t)
+            setTimeout(() => t.classList.add("show"), 100)
+            setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.remove(), 400) }, 3000)
+        }
+
+        /* FORMULARIOS */
+        document.getElementById("formAcademia").onsubmit = e => {
+            e.preventDefault()
+            toast("Postulación enviada")
+        }
+    </script>
+
+</body>
+
+</html>
