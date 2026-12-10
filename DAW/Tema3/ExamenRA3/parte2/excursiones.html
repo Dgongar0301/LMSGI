@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <title>Excursiones de fin de curso</title>
+    <style>
+      .completa {
+        color: gray;
+        text-decoration: line-through;
+      }
+      .ultimas-plazas {
+        color: crimson;
+        font-weight: bold;
+      }
+      .recomendada {
+        background-color: lightcyan;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="titulo">Excursiones</h1>
+    <p id="aviso">Consulta las excursiones disponibles</p>
+    <h2>Noticias</h2>
+    <ul id="noticias">
+      <li>Nuevo autobús para Granada</li>
+      <li>Cambio de hora en la salida a Cádiz</li>
+    </ul>
+    <h2>Excursiones</h2>
+    <ul id="excursiones">
+      <li class="excursion" data-plazas="50" data-apuntados="50">Granada</li>
+      <li class="excursion" data-plazas="40" data-apuntados="32">Sevilla</li>
+      <li class="excursion" data-plazas="30" data-apuntados="12">Córdoba</li>
+      <li class="excursion" data-plazas="25" data-apuntados="25">Doñana</li>
+      <li class="excursion" data-plazas="45" data-apuntados="41">Cádiz</li>
+      <li class="excursion" data-plazas="20" data-apuntados="0">Málaga</li>
+    </ul>
+    <p id="resumen"></p>
+    <script src="excursiones.js"></script>
+  </body>
+</html>
