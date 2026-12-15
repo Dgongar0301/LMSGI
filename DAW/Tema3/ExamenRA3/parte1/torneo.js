@@ -1,7 +1,7 @@
-const filas = document.querySelectorAll("clasificacion tbody tr"); 
+const filas = document.querySelectorAll('#clasificacion tbody tr') 
 
 function leerPuntos(fila){
-    return Number(fila.querySelector(".puntos").textContent)
+    return Number(fila.querySelector('.puntos').textContent)
 }
 console.log("primera fila: " + leerPuntos(filas[0]))
 
@@ -19,7 +19,7 @@ console.log("Los puntos medios son: " + puntosMedios())
 function campeon(){
     let mayor = 0
   filas.forEach(fila => {
-    if (leerPuntos(fila) < leerPuntos(mayor)) {
+    if (leerPuntos(fila) > leerPuntos(mayor)) {
       mayor = fila
     }
   })
