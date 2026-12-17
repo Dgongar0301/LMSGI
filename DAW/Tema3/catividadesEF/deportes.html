@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Tienda de deportes</title>
+  <style>
+    .agotado {
+      color: gray;
+      text-decoration: line-through;
+    }
+
+    .pocas-unidades {
+      color: darkorange;
+      font-weight: bold;
+    }
+
+    .oferta {
+      background-color: lightyellow;
+    }
+
+    .destacado {
+      border: 2px solid seagreen;
+    }
+  </style>
+</head>
+
+<body>
+  <h1 id="titulo">Tienda de deportes</h1>
+  <p id="mensaje">Bienvenido a nuestra tienda online</p>
+  <h2>Avisos</h2>
+  <ul id="avisos">
+    <li>Envío gratis desde 50 €</li>
+    <li>Cerrado el lunes por inventario</li>
+    <li>Nuevas raquetas la próxima semana</li>
+  </ul>
+  <h2>Productos</h2>
+  <ul id="productos">
+    <li class="producto" data-stock="15" data-precio="20" data-categoria="futbol">
+      Balón de fútbol
+    </li>
+    <li class="producto" data-stock="0" data-precio="85" data-categoria="padel">
+      Raqueta de pádel
+    </li>
+    <li class="producto" data-stock="4" data-precio="60" data-categoria="running">
+      Zapatillas de running
+    </li>
+    <li class="producto" data-stock="25" data-precio="15" data-categoria="running">
+      Camiseta técnica
+    </li>
+    <li class="producto" data-stock="2" data-precio="6" data-categoria="padel">
+      Pelotas de pádel
+    </li>
+    <li class="producto" data-stock="0" data-precio="12" data-categoria="futbol">
+      Espinilleras
+    </li>
+    <li class="producto" data-stock="8" data-precio="30" data-categoria="varios">
+      Bolsa de deporte
+    </li>
+  </ul>
+  <script src="deportes.js"></script>
+</body>
+
+</html>
